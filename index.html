@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>A.R.G.U.S Terminal</title>
+<style>
+body {
+
+	background-color: black;
+	color: #00ff22;
+	font-family: monospace;
+	text-align: center;
+	padding-top: 100px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="main">
+	<h1>🔐 A.R.G.U.S SYSTEM</h1>
+	<p>Willkommen, Agenten Lilly & Nils!</p>
+	<p>Ihr wurdet von A.R.G.U.S. ausgewählt, um das Geheimnis von Renquishausen zu lüften.<br>
+	Eure Mission: Löst alle Rätsel, sammelt Hinweise und findet den Schatz.<br>
+	Nur gemeinsam könnt ihr es schaffen!</p>
+	<button id="startMissionBtn">Mission starten</button>
+</div>
+
+<script>
+
+// Button-Start-Logik
+document.getElementById("startMissionBtn").onclick = showMission1;
+
+// Freitag: Caesar-Code
+function showMission1() {
+  document.getElementById("main").innerHTML = `
+	<h1>🕵️‍♂️ AGENTENRÄTSEL 1</h1>
+	<p><b>Agenten, eine verschlüsselte Nachricht ist eingetroffen:</b></p>
+	<p><b>Für Lilly:</b><br>BYQ GRR LGAFR BCP YLFYLE</p>
+	<p><b>Für Nils:</b><br>BCP YLFYLE GRR LGAFR FGCP</p>
+	<hr style='width:60%;margin:30px auto;border:1px solid #00ff22;'>
+	<p>Findet gemeinsam das Lösungswort und gebt es unten ein:</p>
+	<input id="codeInput">
+	<button onclick="checkCode()">Prüfen</button>
+	<p id="result"></p>
+  `;
+}
+
+function checkCode() {
+	let code = document.getElementById("codeInput").value.trim().toLowerCase();
+	if(code === "anfang") {
+		showRaetsel2();
+	} else {
+		document.getElementById("result").innerHTML = "Falsches Lösungswort. Versucht es nochmal!";
+	}
+}
+
+// Samstag: Audio-Nachricht
+function showRaetsel2() {
+	document.getElementById("main").innerHTML = `
+		<h1>🕵️‍♂️ AGENTENRÄTSEL 2: Die Stimme aus dem Schatten</h1>
+		<p><b>Agenten, eine streng geheime Sprachnachricht ist eingetroffen. Nur wer die wahre Bedeutung entschlüsselt, kann die Mission fortsetzen.</b></p>
+		<p>Hört euch die verschlüsselte Audio-Nachricht an:<br>
+		<a href="https://1drv.ms/f/c/94f99e5344c923f8/IgDMtIA4oY9CSosFF4s-nsiyAWMUxrZ4CKXmuYdi23GBkb8" target="_blank">Audio-Nachricht öffnen</a></p>
+		<p>Welches Wort wird gesucht?</p>
+		<input id='audioinput' placeholder='Lösungswort'>
+		<button onclick='checkAudio()'>Prüfen</button>
+		<p id='audioresult'></p>
+	`;
+}
+
+function checkAudio() {
+	let input = document.getElementById('audioinput').value.trim().toLowerCase();
+	if(input === "unsichtbar") {
+		showRaetsel3();
+	} else {
+		document.getElementById('audioresult').innerHTML = "Leider falsch. Versucht es nochmal!";
+	}
+}
+
+// Sonntag: Logikrätsel (Agenten)
+function showRaetsel3() {
+	document.getElementById("main").innerHTML = `
+		<h1>🛰️ AGENTENRÄTSEL 3: Die verschollenen Koordinaten</h1>
+		<p><b>Agenten, A.R.G.U.S. hat die Zielkoordinaten in zwei streng geheime Fragmente aufgeteilt. Nur mit Teamwork, Logik und Köpfchen könnt ihr den Treffpunkt entschlüsseln!</b></p>
+		<p><b>Für Agentin Lilly:</b><br>
+		Dein Koordinaten-Fragment: <b>48.08_____2</b><br>
+		<i>Ultra Secret Hinweise:<br>
+		1. Die Lücke ist eine 5-stellige Zahl.<br>
+		2. Die ersten beiden Ziffern sind identisch und ungerade.<br>
+		3. Die Summe der ersten drei Ziffern ist 14.<br>
+		4. Die mittlere Ziffer ist die Hälfte der ersten Ziffer.<br>
+		5. Die letzten drei Ziffern ergeben multipliziert 120.<br>
+		6. Die Quersumme aller 5 Ziffern ist 16.<br>
+		7. Die Zahl ist kleiner als 50000, aber größer als 42000.<br>
+		8. Die letzten drei Ziffern sind identisch mit Nils' Lücke.<br>
+		9. Die Lösung ist der nördliche Teil des Zielortes.<br>
+		10. Die letzte Ziffer ist doppelt so groß wie die mittlere.</i></p>
+		<input id='lilly3input' placeholder='Lillys vollständige Koordinate'>
+		<p><b>Für Agent Nils:</b><br>
+		Dein Koordinaten-Fragment: <b>8.9014___6</b><br>
+		<i>Ultra Secret Hinweise:<br>
+		1. Die Lücke ist eine 3-stellige Zahl.<br>
+		2. Die Quersumme dieser 3 Ziffern ist 14 - die Quersumme der ersten beiden Ziffern von Lillys Lücke.<br>
+		3. Die mittlere Ziffer ist eine Primzahl.<br>
+		4. Die letzte Ziffer ist doppelt so groß wie die mittlere.<br>
+		5. Die Lösung ist identisch mit den letzten drei Ziffern von Lillys Lücke.<br>
+		6. Die Lösung ist der östliche Teil des Zielortes.<br>
+		7. Die drei Ziffern multipliziert ergeben 120.<br>
+		8. Die erste Ziffer ist kleiner als die letzte.</i></p>
+		<input id='nils3input' placeholder='Nils vollständige Koordinate'>
+		<br><br>
+		<button onclick='checkRaetsel3()'>Prüfen</button>
+		<p id='raetsel3result'></p>
+		<hr style='width:60%;margin:30px auto;border:1px solid #00ff22;'>
+		<p style='font-size:1.1em'>Nur gemeinsam könnt ihr den geheimen Treffpunkt für die finale Mission am Montag um 09:30 entschlüsseln!</p>
+	`;
+}
+
+function checkRaetsel3() {
+	let lilly = document.getElementById('lilly3input').value.trim();
+	let nils = document.getElementById('nils3input').value.trim();
+	if(lilly === "48.0842262" && nils === "8.9014356") {
+		showKoordinatenStory();
+	} else {
+		document.getElementById('raetsel3result').innerHTML = "Mindestens eine Koordinate ist falsch. Versucht es nochmal!";
+	}
+}
+
+// Nach erfolgreichem Koordinatenrätsel: Story-Seite
+function showKoordinatenStory() {
+	document.getElementById("main").innerHTML = `
+		<h1>🎯 GEHEIMTREFFPUNKT ENTSCHLÜSSELT</h1>
+		<p>Exzellent, Agenten! Ihr habt die verschlüsselten Koordinaten geknackt.<br>
+		Sucht morgen um <b>09:30 Uhr</b> den geheimen Treffpunkt auf:<br>
+		<b>48.0842262, 8.9014356</b><br><br>
+		Dort beginnt die finale Phase der Mission. Seid pünktlich, bleibt unauffällig und haltet eure Agentenausrüstung bereit.<br>
+		<i>Die Zukunft von Renquishausen liegt in euren Händen!</i></p>
+		<button onclick='showVorOrtIntro()'>Vor-Ort-Mission starten</button>
+	`;
+}
+
+// Vor-Ort-Intro
+function showVorOrtIntro() {
+	document.getElementById("main").innerHTML = `
+		<h1>🚲 Willkommen zur Vor-Ort-Mission!</h1>
+		<p>Schön, dass ihr es bis hierher geschafft habt, Agenten!<br>
+		Jetzt beginnt die entscheidende Phase – direkt vor Ort.<br><br>
+		Erinnert euch an das Wort aus der Sprachnachricht. Habt ihr eine erste Idee, was es sein könnte?<br>
+		Um weiterzukommen, braucht ihr verschiedene Zeitungen, die Opa an verschiedenen geheimen Orten aufbewahrt hat.<br>
+		Findet alle Zeitungen und sucht nach Hinweisen, die euch weiterbringen!</p>
+		<button onclick='showRaetsel4()'>Zeitungen gefunden!</button>
+	`;
+}
+
+
+// Montag: UV-Licht
+function showRaetsel4() {
+	document.getElementById("main").innerHTML = `
+		<h1>🕵️‍♂️ AGENTENRÄTSEL 4: Die Jagd nach dem Unsichtbaren</h1>
+		<p><b>Ihr habt die Zeitungen gefunden! Doch eine letzte geheime Botschaft ist nur mit Spezialausrüstung sichtbar.<br>
+		Nutzt eure UV-Lampe und sucht an den markierten Stellen nach dem entscheidenden Hinweis.<br>
+		Tragt das gefundene Lösungswort ein, um die nächste Stufe zu erreichen.</b></p>
+		<input id='raetsel4input' placeholder='Lösungswort aus UV-Licht'>
+		<button onclick='checkRaetsel4()'>Prüfen</button>
+		<p id='raetsel4result'></p>
+	`;
+}
+
+function checkRaetsel4() {
+	let input = document.getElementById('raetsel4input').value.trim().toLowerCase();
+	if(input === "uvcode") {
+		showRaetsel5();
+	} else {
+		document.getElementById('raetsel4result').innerHTML = "Leider falsch. Versucht es nochmal! Wenn ihr Tipps braucht, meldet euch im Whatsapp-Chat";
+	}
+}
+
+// Montag: Sudoku-Code
+function showRaetsel5() {
+	document.getElementById("main").innerHTML = `
+		<h1>🧩 AGENTENRÄTSEL 5: Der Code der Zahlenmeister</h1>
+		<p><b>Agenten, nur die klügsten Köpfe können dieses Rätsel knacken!<br>
+		Jeder von euch erhält ein streng geheimes Sudoku. Die 4 markierten Zahlen ergeben – in der richtigen Reihenfolge kombiniert – den Zugangscode zum nächsten Sicherheitssystem.<br>
+		Tragt den Code ein, um die letzte Hürde zu nehmen!</b></p>
+		<input id='raetsel5input' placeholder='4-stelliger Code'>
+		<button onclick='checkRaetsel5()'>Prüfen</button>
+		<p id='raetsel5result'></p>
+	`;
+}
+
+function checkRaetsel5() {
+	let input = document.getElementById('raetsel5input').value.trim();
+	if(input === "7717") {
+		showFinalMission1();
+	} else {
+		document.getElementById('raetsel5result').innerHTML = "Leider falsch. Versucht es nochmal!";
+	}
+}
+
+// Finale Agentenmission: 4 Räume, 4 Aufgaben, 4 Ziffern
+function showFinalMission1() {
+	document.getElementById("main").innerHTML = `
+		<h1>🔎 FINALE MISSION – Home Office</h1>
+		<p>Agenten, ihr habt die letzte digitale Hürde genommen!<br>
+		Eure finale Mission beginnt im <b>Home Office Zimmer</b>.<br><br>
+		<b>Aufgabe:</b> Ihr findet einen Zettel mit einer geheimen Symbolschrift. Entschlüsselt die Botschaft!<br>
+		<i>Tipp: Zählt die Anzahl der Dreiecke auf dem Blatt. Das ist die erste Ziffer des finalen Codes.</i></p>
+		<input id='finalDigit1' maxlength='1' placeholder='1. Ziffer'>
+		<button onclick='checkFinalDigit1()'>Prüfen</button>
+		<p id='finalresult1'></p>
+	`;
+}
+
+function checkFinalDigit1() {
+	let digit = document.getElementById('finalDigit1').value.trim();
+	if(digit === "4") {
+		showFinalMission2();
+	} else {
+		document.getElementById('finalresult1').innerHTML = "Leider falsch. Sucht nochmal nach allen Dreiecken!";
+	}
+}
+
+function showFinalMission2() {
+	document.getElementById("main").innerHTML = `
+		<h1>🗂️ FINALE MISSION – Alex's Zimmer</h1>
+		<p>Sehr gut! Die erste Ziffer ist geknackt.<br>
+		Weiter geht es in <b>Alex's Zimmer</b>.<br><br>
+		<b>Aufgabe:</b> Im Zimmer sind mehrere Post-its versteckt. Findet alle und bringt sie in die richtige Reihenfolge, um den Satz zu entschlüsseln!<br>
+		<i>Tipp: Die zweite Ziffer ist die Anzahl der Buchstaben im Wort AGENTEN.</i></p>
+		<input id='finalDigit2' maxlength='1' placeholder='2. Ziffer'>
+		<button onclick='checkFinalDigit2()'>Prüfen</button>
+		<p id='finalresult2'></p>
+	`;
+}
+
+function checkFinalDigit2() {
+	let digit = document.getElementById('finalDigit2').value.trim();
+	if(digit === "7") {
+		showFinalMission3();
+	} else {
+		document.getElementById('finalresult2').innerHTML = "Leider falsch. Zählt die Buchstaben im Wort AGENTEN!";
+	}
+}
+
+function showFinalMission3() {
+	document.getElementById("main").innerHTML = `
+		<h1>🚦 FINALE MISSION – Flur</h1>
+		<p>Starke Leistung! Die dritte Station wartet im <b>Flur</b>.<br><br>
+		<b>Aufgabe:</b> Überwindet das Laserstrahl-Labyrinth (gespannte Wollfäden/Kreppband).<br>
+		Am Ende findet ihr ein Bild mit roten Punkten.<br>
+		<i>Tipp: Die dritte Ziffer ist die Anzahl der roten Punkte auf dem Bild.</i></p>
+		<input id='finalDigit3' maxlength='1' placeholder='3. Ziffer'>
+		<button onclick='checkFinalDigit3()'>Prüfen</button>
+		<p id='finalresult3'></p>
+	`;
+}
+
+function checkFinalDigit3() {
+	let digit = document.getElementById('finalDigit3').value.trim();
+	if(digit === "1") {
+		showFinalMission4();
+	} else {
+		document.getElementById('finalresult3').innerHTML = "Leider falsch. Zählt die roten Punkte genau!";
+	}
+}
+
+function showFinalMission4() {
+	document.getElementById("main").innerHTML = `
+		<h1>🔦 FINALE MISSION – Keller</h1>
+		<p>Fast geschafft! Die letzte Station ist der <b>Keller</b>.<br><br>
+		<b>Aufgabe:</b> Im Keller findet ihr einen geheimen Hinweis, der nur mit UV-Licht sichtbar wird.<br>
+		<i>Tipp: Die vierte Ziffer ist die Zahl, die ihr im UV-Licht findet.</i></p>
+		<input id='finalDigit4' maxlength='1' placeholder='4. Ziffer'>
+		<button onclick='checkFinalDigit4()'>Prüfen</button>
+		<p id='finalresult4'></p>
+	`;
+}
+
+function checkFinalDigit4() {
+	let digit = document.getElementById('finalDigit4').value.trim();
+	if(digit === "1") {
+		showRaetsel6();
+	} else {
+		document.getElementById('finalresult4').innerHTML = "Leider falsch. Prüft den UV-Hinweis nochmal!";
+	}
+}
+
+// Montag: Zahlenschloss/Finale
+function showRaetsel6() {
+	document.getElementById("main").innerHTML = `
+		<h1>� AGENTENRÄTSEL 6: Das letzte Schloss</h1>
+		<p><b>Ihr steht vor der finalen Herausforderung!<br>
+		Nur wer alle Hinweise richtig kombiniert und den Zahlencode knackt, kann den Schatz der Agenten bergen.<br>
+		Gebt den Code ein und beweist, dass ihr würdig seid, die Mission zu vollenden!</b></p>
+		<input id='raetsel6input' placeholder='Zahlencode'>
+		<button onclick='checkRaetsel6()'>Prüfen</button>
+		<p id='raetsel6result'></p>
+	`;
+}
+
+function checkRaetsel6() {
+	let input = document.getElementById('raetsel6input').value.trim();
+	if(input === "4711") {
+		document.getElementById('raetsel6result').innerHTML = "Mission erfolgreich! Ihr habt alle Rätsel gelöst und den Schatz gefunden! 🏆";
+	} else {
+		document.getElementById('raetsel6result').innerHTML = "Leider falsch. Versucht es nochmal!";
+	}
+}
+</script>
+
+</body>
+</html>
