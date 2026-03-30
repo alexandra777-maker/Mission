@@ -16,39 +16,108 @@ body {
 
 <body>
 
-<div id="main">
+<div id="main" style="display:block;">
 	<h1>🔐 A.R.G.U.S SYSTEM</h1>
 	<p>Willkommen, Agenten Lilly & Nils!</p>
-	<p>Ihr wurdet von A.R.G.U.S. ausgewählt, um das Geheimnis von Renquishausen zu lüften.<br>
-	Eure Mission: Löst alle Rätsel, sammelt Hinweise und findet den Schatz.<br>
-	Nur gemeinsam könnt ihr es schaffen!</p>
+			<p>Ihr wurdet von A.R.G.U.S. ausgewählt. Ich wiederhole, das ist kein Aprilscherz.<br>
+		Eure Mission: Löst alle Rätsel, sammelt Hinweise und findet den Schatz.<br>
+		<span style="color: #00ff22; font-weight: bold;">Es gilt der Ehrencodex. Kein Chat-GPT. Wenn ihr Hilfe braucht, meldet euch bei Whatsapp.</span><br>
+		Nur gemeinsam könnt ihr es schaffen! Seid ihr bereit?</p>
 	<button id="startMissionBtn">Mission starten</button>
 </div>
 
 <script>
+// Zeitpunkte für die Freischaltung
+const unlockTimes = {
+	raetsel1: new Date('2026-04-03T05:00:00'),
+	raetsel2: new Date('2026-04-04T05:00:00'),
+	raetsel3: new Date('2026-04-05T05:00:00'),
+	vorOrt:   new Date('2026-04-06T09:30:00')
+};
+
+function getCountdownString(targetDate) {
+	const now = new Date();
+	let diff = targetDate - now;
+	if (diff <= 0) return '';
+	const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+	diff -= days * (1000 * 60 * 60 * 24);
+	const hours = Math.floor(diff / (1000 * 60 * 60));
+	diff -= hours * (1000 * 60 * 60);
+	const minutes = Math.floor(diff / (1000 * 60));
+	diff -= minutes * (1000 * 60);
+	const seconds = Math.floor(diff / 1000);
+	let str = 'Countdown: ';
+	if (days > 0) str += days + 'd ';
+	if (hours > 0 || days > 0) str += hours + 'h ';
+	if (minutes > 0 || hours > 0 || days > 0) str += minutes + 'm ';
+	str += seconds + 's';
+	return str;
+}
+
+function showCountdown(targetDate, text) {
+	document.getElementById('main').innerHTML = `
+		<h1>🔐 A.R.G.U.S SYSTEM</h1>
+		<p>${text}</p>
+		<p id="countdown" style="font-size:1.5em;color:#ff0;"></p>
+	`;
+	function updateCountdown() {
+		const c = getCountdownString(targetDate);
+		document.getElementById('countdown').textContent = c;
+		if (c !== '') setTimeout(updateCountdown, 1000);
+		else location.reload();
+	}
+	updateCountdown();
+}
+
+
 
 // Button-Start-Logik
 document.getElementById("startMissionBtn").onclick = showMission1;
+// Zeitgesteuerte Freischaltung für das erste Rätsel
+const now = new Date();
+if (now < unlockTimes.raetsel1) {
+	showCountdown(unlockTimes.raetsel1, 'Countdown bis zum Start der Mission:');
+	// Stoppe weitere Initialisierung
+} else {
+	document.getElementById("startMissionBtn").onclick = function() {
+		// Checke, ob Rätsel 1 freigeschaltet ist
+		if (new Date() < unlockTimes.raetsel1) {
+			showCountdown(unlockTimes.raetsel1, 'Noch nicht freigeschaltet!');
+			return;
+		}
+		showMission1();
+	};
+}
 
 // Freitag: Caesar-Code
 function showMission1() {
-  document.getElementById("main").innerHTML = `
-	<h1>🕵️‍♂️ AGENTENRÄTSEL 1</h1>
-	<p><b>Agenten, eine verschlüsselte Nachricht ist eingetroffen:</b></p>
-	<p><b>Für Lilly:</b><br>BYQ GRR LGAFR BCP YLFYLE</p>
-	<p><b>Für Nils:</b><br>BCP YLFYLE GRR LGAFR FGCP</p>
-	<hr style='width:60%;margin:30px auto;border:1px solid #00ff22;'>
-	<p>Findet gemeinsam das Lösungswort und gebt es unten ein:</p>
-	<input id="codeInput">
-	<button onclick="checkCode()">Prüfen</button>
-	<p id="result"></p>
-  `;
+	// Checke, ob Rätsel 2 schon freigeschaltet ist
+	const now = new Date();
+	let raetsel2Locked = now < unlockTimes.raetsel2;
+	let raetsel3Locked = now < unlockTimes.raetsel3;
+	let vorOrtLocked   = now < unlockTimes.vorOrt;
+	  document.getElementById("main").innerHTML = `
+		<h1>🕵️‍♂️ AGENTENRÄTSEL 1</h1>
+		<p><b>Agenten, eine verschlüsselte Nachricht ist eingetroffen:</b></p>
+				<p><b>Für Lilly:</b><br>Ghu Dqidqj yrq Dooph lvw klhu</p>
+			<p><b>Für Nils:</b><br>fgcp gqr bcp yldyle</p>
+					<p style='margin-top:30px; color:#ff0; font-weight:bold;'>Tipp: Nutzt eine der bekanntesten Geheimschriften der Welt (zumindest von Rom) – jedoch machen wir es euch nicht zu einfach... einer nach vorne, einer nach hinten!</p>
+		<hr style='width:60%;margin:30px auto;border:1px solid #00ff22;'>
+		<p>Findet gemeinsam das Lösungswort und gebt es unten ein:</p>
+		<input id="codeInput">
+		<button onclick="checkCode()">Prüfen</button>
+		<p id="result"></p>
+	  `;
 }
 
 function checkCode() {
 	let code = document.getElementById("codeInput").value.trim().toLowerCase();
 	if(code === "anfang") {
-		showRaetsel2();
+			if (new Date() < unlockTimes.raetsel2) {
+				showCountdown(unlockTimes.raetsel2, 'Das zweite Rätsel wird am Samstag, 04.04.26 um 05:00 Uhr freigeschaltet!');
+				return;
+			}
+			showRaetsel2();
 	} else {
 		document.getElementById("result").innerHTML = "Falsches Lösungswort. Versucht es nochmal!";
 	}
@@ -71,7 +140,11 @@ function showRaetsel2() {
 function checkAudio() {
 	let input = document.getElementById('audioinput').value.trim().toLowerCase();
 	if(input === "unsichtbar") {
-		showRaetsel3();
+			if (new Date() < unlockTimes.raetsel3) {
+				showCountdown(unlockTimes.raetsel3, 'Das dritte Rätsel wird am Sonntag, 05.04.26 um 05:00 Uhr freigeschaltet!');
+				return;
+			}
+			showRaetsel3();
 	} else {
 		document.getElementById('audioresult').innerHTML = "Leider falsch. Versucht es nochmal!";
 	}
@@ -82,31 +155,28 @@ function showRaetsel3() {
 	document.getElementById("main").innerHTML = `
 		<h1>🛰️ AGENTENRÄTSEL 3: Die verschollenen Koordinaten</h1>
 		<p><b>Agenten, A.R.G.U.S. hat die Zielkoordinaten in zwei streng geheime Fragmente aufgeteilt. Nur mit Teamwork, Logik und Köpfchen könnt ihr den Treffpunkt entschlüsseln!</b></p>
-		<p><b>Für Agentin Lilly:</b><br>
-		Dein Koordinaten-Fragment: <b>48.08_____2</b><br>
-		<i>Ultra Secret Hinweise:<br>
-		1. Die Lücke ist eine 5-stellige Zahl.<br>
-		2. Die ersten beiden Ziffern sind identisch und ungerade.<br>
-		3. Die Summe der ersten drei Ziffern ist 14.<br>
-		4. Die mittlere Ziffer ist die Hälfte der ersten Ziffer.<br>
-		5. Die letzten drei Ziffern ergeben multipliziert 120.<br>
-		6. Die Quersumme aller 5 Ziffern ist 16.<br>
-		7. Die Zahl ist kleiner als 50000, aber größer als 42000.<br>
-		8. Die letzten drei Ziffern sind identisch mit Nils' Lücke.<br>
-		9. Die Lösung ist der nördliche Teil des Zielortes.<br>
-		10. Die letzte Ziffer ist doppelt so groß wie die mittlere.</i></p>
+	<p><b>Für Agentin Lilly:</b><br>
+	Dein Koordinaten-Fragment: <b>48.08_____2</b><br>
+	<i>Ultra Secret Hinweise:<br>
+	1. Die Lücke ist eine 6-stellige Zahl.<br>
+	2. Die Zahl beginnt mit einer 8 und endet mit einer 2.<br>
+	3. Die Quersumme aller 6 Ziffern ist 24.<br>
+	4. Die mittlere Ziffer ist eine 2.<br>
+	5. Die beiden Ziffern direkt vor der mittleren Ziffer sind unterschiedlich.<br>
+	6. Die beiden letzten Ziffern sind 6 und 2.<br>
+	7. Die Zahl ist größer als 840000, aber kleiner als 850000.<br>
+	8. Die ersten drei Ziffern ergeben zusammen 14.<br>
+	9. Die letzten drei Ziffern sind 2, 6 und 2.</i></p>
 		<input id='lilly3input' placeholder='Lillys vollständige Koordinate'>
-		<p><b>Für Agent Nils:</b><br>
-		Dein Koordinaten-Fragment: <b>8.9014___6</b><br>
-		<i>Ultra Secret Hinweise:<br>
-		1. Die Lücke ist eine 3-stellige Zahl.<br>
-		2. Die Quersumme dieser 3 Ziffern ist 14 - die Quersumme der ersten beiden Ziffern von Lillys Lücke.<br>
-		3. Die mittlere Ziffer ist eine Primzahl.<br>
-		4. Die letzte Ziffer ist doppelt so groß wie die mittlere.<br>
-		5. Die Lösung ist identisch mit den letzten drei Ziffern von Lillys Lücke.<br>
-		6. Die Lösung ist der östliche Teil des Zielortes.<br>
-		7. Die drei Ziffern multipliziert ergeben 120.<br>
-		8. Die erste Ziffer ist kleiner als die letzte.</i></p>
+	<p><b>Für Agent Nils:</b><br>
+	Dein Koordinaten-Fragment: <b>8.9014___6</b><br>
+	<i>Ultra Secret Hinweise:<br>
+	1. Die Lücke ist eine 3-stellige Zahl.<br>
+	2. Die mittlere Ziffer ist eine 3.<br>
+	3. Die Quersumme der 3 Ziffern ist 12.<br>
+	4. Die Zahl ist größer als 400, aber kleiner als 500.<br>
+	5. Die erste Ziffer ist kleiner als die letzte Ziffer.<br>
+	6. Die Zahl endet mit einer 5.</i></p>
 		<input id='nils3input' placeholder='Nils vollständige Koordinate'>
 		<br><br>
 		<button onclick='checkRaetsel3()'>Prüfen</button>
@@ -141,6 +211,10 @@ function showKoordinatenStory() {
 
 // Vor-Ort-Intro
 function showVorOrtIntro() {
+	if (new Date() < unlockTimes.vorOrt) {
+	  showCountdown(unlockTimes.vorOrt, 'Die Vor-Ort-Mission kann erst am Montag, 06.04.26 um 09:30 Uhr gestartet werden!');
+	  return;
+	}
 	document.getElementById("main").innerHTML = `
 		<h1>🚲 Willkommen zur Vor-Ort-Mission!</h1>
 		<p>Schön, dass ihr es bis hierher geschafft habt, Agenten!<br>
@@ -200,11 +274,10 @@ function checkRaetsel5() {
 // Finale Agentenmission: 4 Räume, 4 Aufgaben, 4 Ziffern
 function showFinalMission1() {
 	document.getElementById("main").innerHTML = `
-		<h1>🔎 FINALE MISSION – Home Office</h1>
-		<p>Agenten, ihr habt die letzte digitale Hürde genommen!<br>
-		Eure finale Mission beginnt im <b>Home Office Zimmer</b>.<br><br>
-		<b>Aufgabe:</b> Ihr findet einen Zettel mit einer geheimen Symbolschrift. Entschlüsselt die Botschaft!<br>
-		<i>Tipp: Zählt die Anzahl der Dreiecke auf dem Blatt. Das ist die erste Ziffer des finalen Codes.</i></p>
+	<h1>🔎 FINALE MISSION – Home Office</h1>
+	<p>Agenten, ihr habt die letzte digitale Hürde genommen!<br>
+	Eure finale Mission beginnt im <b>Home Office Zimmer</b>.<br><br>
+	</p>
 		<input id='finalDigit1' maxlength='1' placeholder='1. Ziffer'>
 		<button onclick='checkFinalDigit1()'>Prüfen</button>
 		<p id='finalresult1'></p>
@@ -222,11 +295,10 @@ function checkFinalDigit1() {
 
 function showFinalMission2() {
 	document.getElementById("main").innerHTML = `
-		<h1>🗂️ FINALE MISSION – Alex's Zimmer</h1>
-		<p>Sehr gut! Die erste Ziffer ist geknackt.<br>
-		Weiter geht es in <b>Alex's Zimmer</b>.<br><br>
-		<b>Aufgabe:</b> Im Zimmer sind mehrere Post-its versteckt. Findet alle und bringt sie in die richtige Reihenfolge, um den Satz zu entschlüsseln!<br>
-		<i>Tipp: Die zweite Ziffer ist die Anzahl der Buchstaben im Wort AGENTEN.</i></p>
+	<h1>🗂️ FINALE MISSION – Alex's Zimmer</h1>
+	<p>Sehr gut! Die erste Ziffer ist geknackt.<br>
+	Weiter geht es in <b>Alex's Zimmer</b>.<br><br>
+	</p>
 		<input id='finalDigit2' maxlength='1' placeholder='2. Ziffer'>
 		<button onclick='checkFinalDigit2()'>Prüfen</button>
 		<p id='finalresult2'></p>
@@ -238,17 +310,15 @@ function checkFinalDigit2() {
 	if(digit === "7") {
 		showFinalMission3();
 	} else {
-		document.getElementById('finalresult2').innerHTML = "Leider falsch. Zählt die Buchstaben im Wort AGENTEN!";
+		document.getElementById('finalresult2').innerHTML = "Leider falsch.";
 	}
 }
 
 function showFinalMission3() {
 	document.getElementById("main").innerHTML = `
-		<h1>🚦 FINALE MISSION – Flur</h1>
-		<p>Starke Leistung! Die dritte Station wartet im <b>Flur</b>.<br><br>
-		<b>Aufgabe:</b> Überwindet das Laserstrahl-Labyrinth (gespannte Wollfäden/Kreppband).<br>
-		Am Ende findet ihr ein Bild mit roten Punkten.<br>
-		<i>Tipp: Die dritte Ziffer ist die Anzahl der roten Punkte auf dem Bild.</i></p>
+	<h1>🚦 FINALE MISSION – Flur</h1>
+	<p>Starke Leistung! Die dritte Station wartet im <b>Flur</b>.<br><br>
+	</p>
 		<input id='finalDigit3' maxlength='1' placeholder='3. Ziffer'>
 		<button onclick='checkFinalDigit3()'>Prüfen</button>
 		<p id='finalresult3'></p>
@@ -266,10 +336,9 @@ function checkFinalDigit3() {
 
 function showFinalMission4() {
 	document.getElementById("main").innerHTML = `
-		<h1>🔦 FINALE MISSION – Keller</h1>
-		<p>Fast geschafft! Die letzte Station ist der <b>Keller</b>.<br><br>
-		<b>Aufgabe:</b> Im Keller findet ihr einen geheimen Hinweis, der nur mit UV-Licht sichtbar wird.<br>
-		<i>Tipp: Die vierte Ziffer ist die Zahl, die ihr im UV-Licht findet.</i></p>
+	<h1>🔦 FINALE MISSION – Keller</h1>
+	<p>Fast geschafft! Die letzte Station ist der <b>Keller</b>.<br><br>
+	</p>
 		<input id='finalDigit4' maxlength='1' placeholder='4. Ziffer'>
 		<button onclick='checkFinalDigit4()'>Prüfen</button>
 		<p id='finalresult4'></p>
